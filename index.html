@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-0ZUnIUc64eBM2up+71+WEIvVim3ZLHyc1MovPnQOehw='; style-src 'unsafe-inline'; connect-src 'self' blob:; img-src data:; media-src blob:; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:,">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>На крыльях ветра · Половецкие пляски</title>
+<style>:root{color-scheme:dark;background:#050912;color:#faecdc;font:16px/1.5 system-ui;
+ --gold:#ebbf82;--line:#263448;--ice:#a7c1ce}
+body{margin:0}
+main{display:grid;grid-template-columns:1.26fr 1fr;max-width:1660px;margin:auto;min-height:100dvh}
+section{position:sticky;top:0;height:100dvh;isolation:isolate;--caption:clamp(18px,1.65vw,26px);
+ background:radial-gradient(ellipse closest-side,#10243b 0%,#0b1628 54%,transparent 100%)}
+canvas{width:100%;height:100%;display:block}
+.with-words canvas{height:calc(100% - 4 * var(--caption))}
+#word{position:absolute;inset-inline:0;text-align:center;text-wrap:balance;font:italic var(--caption)/1.3 Georgia,serif;
+ width:min(93%,34em);margin:clamp(14px,1em,24px) auto 0;color:#fce6c6;pointer-events:none}
+article{align-self:center;padding:36px clamp(32px,5vw,90px) 32px 28px;min-width:0}
+header,#number,#mode{color:var(--gold);font:500 11px/1.6 system-ui;letter-spacing:.19em;text-transform:uppercase}
+h1{font:normal clamp(48px,5.75vw,92px)/.93 Georgia,serif;letter-spacing:-.055em;margin:26px 0 18px}
+em{font-weight:normal;color:#edc38c}
+.credit,summary,label,#status{color:var(--ice);font-size:.9rem}
+.credit{margin:0 0 clamp(28px,5vh,54px)}
+.row,label,form{display:flex;align-items:center;gap:12px}
+#chapter{min-height:2rem}
+#mode{margin-left:auto;letter-spacing:.12em;font-size:10px;color:var(--ice)}
+strong{font:normal 1.42rem Georgia,serif}
+button,summary,input[type=range],input[type=checkbox]{cursor:pointer}
+button{font:inherit;color:inherit;background:#101b29;border:1px solid #304157;padding:10px 17px;border-radius:9px}
+button:disabled{opacity:.5;cursor:wait}
+button:hover:enabled{border-color:var(--gold);color:var(--gold)}
+#strip{display:flex;align-items:end;height:56px;gap:3px;margin:14px 0 10px}
+#strip button{flex:1;border:0;background:var(--swatch);opacity:.63;border-radius:2px;padding:0;min-width:0}
+#strip button:hover,#strip button[aria-current=true]{opacity:1;background:#fff0c9}
+input{accent-color:var(--gold)}
+#seek{width:100%;margin:0;display:block}
+.times{justify-content:space-between;font:14px ui-monospace,monospace;color:var(--ice);margin-top:7px}
+.controls{flex-wrap:wrap;margin:22px 0}
+#play{min-width:118px;background:var(--gold);color:#16202a;border-color:var(--gold);font-weight:600}
+#play:hover{background:#ffe5bd}
+#live{margin-left:auto;color:#a5ece1}
+.extras{justify-content:space-between;border-top:1px solid var(--line);padding:13px 0}
+#list,form button,#focus{background:transparent;border:0;padding:4px;color:#bfd4df;font-size:.9rem}
+#list span{color:var(--gold)}
+label{gap:8px;cursor:pointer}
+input[type=checkbox]{width:17px;height:17px;margin:0}
+#focus{position:absolute;top:16px;left:22px;padding:8px 14px;background:#080f1b99;border:1px solid var(--line);font-size:13px}
+details label{margin-top:12px;justify-content:space-between}
+#lead{width:5em;padding:6px;border-radius:5px;background:#101d29;border:1px solid var(--line)}
+#status{margin:14px 0 0;font-size:13px;min-height:1.5em;color:#94a5b9}
+dialog{width:min(700px,86vw);border-radius:16px;max-height:78dvh;padding:0 24px 24px;
+ background:#0c1523;border:1px solid #374252;color:#fff1df}
+dialog::backdrop{background:#02060ccc}
+form{position:sticky;top:0;justify-content:space-between;background:#0c1523;padding:10px 0}
+form button{font:24px Georgia}
+nav{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+nav button{text-align:left;border-color:transparent;padding:8px 10px;font-size:.93rem}
+nav span{display:inline-block;width:4em;color:var(--gold);font:13px ui-monospace,monospace}
+nav [aria-current=true]{border-color:var(--gold)}
+.solo main{display:block;max-width:none}
+.solo article{display:none}
+.solo section{height:100dvh}
+.solo #focus{opacity:0;transition:opacity .25s}
+.solo #focus:hover,.solo #focus:focus-visible,.solo .awake #focus{opacity:1}
+@media(max-width:810px){
+main{display:block}section{position:relative;height:47dvh}.with-words section{height:calc(47dvh + 4 * var(--caption))}
+#focus{left:10px;top:10px;font-size:12px;padding:5px 8px}article{padding:12px 6vw}
+h1{font-size:42px;margin:12px 0}h1 br{display:none}h1 em{margin-left:.18em}
+.credit{margin-bottom:18px}.controls{gap:8px}button{padding:9px 11px}#play{min-width:92px}nav{grid-template-columns:1fr}
+#mode{display:none}#strip{gap:2px}}
+@media(max-width:810px){body.with-words.solo section{height:100dvh} body:not(.solo) section{height:38dvh} body.with-words:not(.solo) section{height:calc(38dvh + 4 * var(--caption))} #strip{height:34px;margin:0 0 8px} .controls{margin:10px 0} .credit{margin-bottom:10px} h1{font-size:clamp(28px,8vw,40px);margin:6px 0}} #status{color:#e6c798}</style>
+</head>
+<body>
+<main>
+<section id="stage" aria-label="Сцена">
+  <canvas aria-label="Световая постановка на 200 огнях"></canvas>
+  <p id="word" hidden aria-live="polite" aria-atomic="true"></p>
+  <button id="focus" aria-pressed="false" title="Только сцена (F)">Только сцена</button>
+</section>
+<article>
+<header>Александр Бородин &ensp; / &ensp; Князь Игорь</header>
+<h1>На крыльях<br><em>ветра</em></h1>
+<p class="credit">Половецкие пляски &ensp;·&ensp; Большой театр, 1972</p>
+<div class="row" id="chapter"><span id="number"></span><strong id="title"></strong><span id="mode"></span></div>
+<div id="strip" aria-label="Сцены балета"></div>
+<input id="seek" type="range" min="0" max="747.2" step=".01" value="0" aria-label="Положение в записи">
+<div class="row times"><output id="time">0:00</output><output id="end">12:27</output></div>
+<div class="row controls">
+  <button id="play" disabled>Смотреть</button>
+  <button id="stop">Сначала</button>
+</div>
+<div class="row extras"><label><input id="narrate" type="checkbox" autocomplete="off"> Либретто</label>
+<button id="list" aria-haspopup="dialog">Все сцены <span>↗</span></button></div>
+
+<p id="status" role="status">Откройте полную ссылку из приглашения в браузере.</p>
+</article>
+</main>
+<dialog aria-label="Выбрать сцену"><form method="dialog"><header>Сцены балета</header><button aria-label="Закрыть">×</button></form>
+<nav id="scenes"></nav></dialog>
+<audio preload="auto"></audio>
+<script type="module">// Orthographic preview of room-space points. The camera never changes the sampled field.
+export function createStage(canvas, positions) {
+  const ctx = canvas.getContext('2d')
+  let sorted = [], byId = [], scale, width, height
+  const tau = Math.PI * 2
+
+  function project(yaw, pitch, zoom) {
+    width = canvas.clientWidth
+    height = canvas.clientHeight
+    const ratio = Math.min(2, window.devicePixelRatio)
+    if (canvas.width !== Math.round(width*ratio) || canvas.height !== Math.round(height*ratio)) {
+      canvas.width = Math.round(width*ratio)
+      canvas.height = Math.round(height*ratio)
+    }
+    ctx.setTransform(ratio, 0, 0, ratio, 0, 0)
+    scale = Math.min(width * 1.24, height * 0.80) * zoom
+    const a = Math.cos(yaw), b = Math.sin(yaw), c = Math.cos(pitch), s = Math.sin(pitch)
+    byId = positions.map((p,id) => {
+      if (!p) return null
+      const [x,y,z] = p, depth = x*b + y*a
+      return {
+        id, x: width/2 + scale*(x*a - y*b),
+        y: height*0.48 + scale*(depth*s - (z-0.5)*c),
+        depth: depth*c + (z-0.5)*s,
+      }
+    })
+    sorted = byId.filter(Boolean).sort((p,q) => p.depth - q.depth)
+  }
+
+  function pick(x,y) {
+    let best = 17, hit = null
+    for (const p of sorted) {
+      const d = Math.hypot(p.x - x, p.y - y)
+      if (d <= best) { best = d; hit = p.id }
+    }
+    return hit
+  }
+
+  function halo(p, radius, rgb, alpha) {
+    const {x,y} = p
+    const g = ctx.createRadialGradient(x,y,0,x,y,radius)
+    g.addColorStop(0, 'rgba(' + rgb + ',' + alpha + ')')
+    g.addColorStop(1, 'rgba(' + rgb + ',0)')
+    ctx.fillStyle = g
+    ctx.fillRect(x-radius,y-radius,2*radius,2*radius)
+  }
+
+  function draw(frame, {yaw=0, pitch=0.15, zoom=1, level=0.6, wire=false, selected=null} = {}) {
+    if (!(frame instanceof Uint16Array) || frame.length !== 3 * positions.length)
+      throw Error('Expected one RGB16 triple per address')
+    if (![yaw,pitch,zoom,level].every(Number.isFinite) || zoom <= 0 || level < 0 || level > 1)
+      throw RangeError('Invalid camera or display level')
+    project(yaw, pitch, zoom)
+    ctx.clearRect(0,0,width,height)
+    const base = height*0.48 + scale*0.555*Math.cos(pitch)
+    let floorBottom = base
+    for (const r of [0.21,0.30,0.32]) {
+      ctx.beginPath()
+      const ry = scale*r*Math.abs(Math.sin(pitch))
+      ctx.ellipse(width/2,base,scale*r,ry,0,0,tau)
+      floorBottom = base+ry
+      ctx.strokeStyle = r === 0.3 ? '#66869857' : '#66869823'
+      ctx.stroke()
+    }
+    if (wire) {
+      ctx.strokeStyle = '#97c7df68'
+      ctx.beginPath()
+      byId.forEach((p,id) => {
+        if (!p) return
+        if (byId[id-1]) ctx.lineTo(p.x,p.y)
+        else ctx.moveTo(p.x,p.y)
+      })
+      ctx.stroke()
+    }
+    const size = Math.max(2.5, Math.min(6,scale*0.008))
+    const gain = 255 * level ** (1/2.2) / 65535
+    ctx.globalCompositeOperation = 'lighter'
+    for (const p of sorted) {
+      const i = 3*p.id
+      const rgb = [frame[i],frame[i+1],frame[i+2]].map(v => Math.round(v*gain))
+      const light = Math.max(...rgb)/255
+      p.radius = size * (0.77 + p.depth*0.47 + light*0.37)
+      p.color = 'rgba(' + rgb + ',' + Math.min(1,light*2) + ')'
+      if (light === 0) continue
+      halo(p, p.radius * 10, rgb, 0.09*light)
+      halo(p, p.radius * 3.5, rgb, 0.46*light)
+    }
+    for (const p of sorted) {
+      ctx.beginPath()
+      ctx.arc(p.x,p.y,p.radius,0,tau)
+      ctx.fillStyle = p.color
+      ctx.fill()
+      if (wire || selected === p.id) {
+        ctx.strokeStyle = '#d9edff55'
+        ctx.stroke()
+      }
+    }
+    ctx.globalCompositeOperation = 'source-over'
+    const p = byId[selected]
+    if (p) {
+      ctx.strokeStyle = 'white'
+      ctx.beginPath()
+      ctx.arc(p.x,p.y,p.radius+6,0,tau)
+      ctx.stroke()
+    }
+    return {floorBottom} // CSS pixels from the top of the canvas
+  }
+  return { draw, pick }
+}
+
+// Cue points are seconds in the supplied file. All words are original to this staging.
+export const scenes=[
+ [0,'За пологом','dawn'],[6.39,'Первый шаг','dawn'],[25.57,'Две вереницы','dawn'],[44.57,'Хоровод','rose'],
+ [72.73,'Перепляс','rose'],[98.07,'Ветер','water'],[120.19,'Синяя лента','water'],
+ [148.18,'Улетай…','water'],[176.12,'За рекой','water'],[203.60,'До самого неба','water'],
+ [230.38,'Замкнутый круг','water'],[253.95,'Всадники','fire'],[277.37,'Погоня','fire'],[300.17,'Два крыла','fire'],
+ [319.84,'Ханский двор','gold'],[352.78,'Поворот','gold'],[381.07,'Строй','gold'],[412.91,'Приказ','gold'],
+ [419.22,'Одна','water'],[441.46,'Игра','dawn'],[468.04,'Вдогонку','dawn'],[493.76,'Передача','dawn'],
+ [504.11,'Знакомый напев','water'],[528.34,'Узнавание','water'],[552.80,'Дорога','water'],[574.80,'Открытый круг','water'],
+ [591.53,'Эстафета','rose'],[620.54,'Карусель','rose'],[641.59,'Вихрь','rose'],
+ [660.37,'Огненные кони','fire'],[684.03,'Степь','fire'],[705.90,'Взлёт','gold'],[730.64,'На волю','gold']
+]
+export const words=[
+ [0,5.9,'Ночью в степи слышно, как идёт ветер.'],
+ [12,19,'Девушки вышли к реке за водой.'],
+ [29,36,'У каждой на запястье синяя лента.'],
+ [46,53,'За руки взялись. Круг замкнулся.'],
+ [77,84,'Попробуй теперь отыскать среди них одну.'],
+ [98,105,'Вот она.'],
+ [118,125,'Ветер теребит узелок на её руке.'],
+ [142,147.8,'Оттуда, из дому.'],
+ [150,158,'Она помнит, как пахнет трава после дождя.'],
+ [177,185,'И тропку к реке. И след от коромысла на плече.'],
+ [204,211,'Стоит поднять руку…'],
+ [233,241,'Подруги бережно приняли её в круг.'],
+ [254,259,'Кони!'],
+ [279,285,'Степь дробится под копытами.'],
+ [306,312,'Всадники поравнялись с ветром.'],
+ [320,327,'На пиру у хана танцуют все.'],
+ [350,357,'Взмах руки меняет весь узор.'],
+ [385,392,'Одну синюю нить не удержать.'],
+ [419.22,425,'Тише.'],
+ [429,436,'На воде дрожит её отражение.'],
+ [443,450,'Кто первым поймает ленту?'],
+ [470,477,'Из рук в руки. Всё выше.'],
+ [495,501,'Она уже знает дорогу.'],
+ [506,513,'И снова пахнет мокрой травой.'],
+ [528,535,'На этот раз подруги узнали её жест.'],
+ [552.8,559,'Она подняла руку.'],
+ [568,575,'И круг расступился.'],
+ [600,607,'Теперь у ветра двести рук.'],
+ [642,648,'Ещё один поворот.'],
+ [675,682,'За рекой уже светает.'],
+ [710,717,'Никто больше не держит её за руку.'],
+ [740.5,746.2,'Утром у реки нашли синюю ленту.']
+]
+
+// Static audience player. The build includes createStage, scenes and words above.
+const $=id=>document.getElementById(id)
+const audio=document.querySelector('audio'), dialog=document.querySelector('dialog')
+const stamp=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')
+const palette={dawn:'#d5a26a',water:'#58b9d2',rose:'#d3678a',fire:'#fc724a',gold:'#e6ad5a'}
+const dots=200, stride=dots*3, fps=50, duration=747.2
+let stage, frames, poster=true, previous=-1, animation, timer
+const rgb=new Uint16Array(stride)
+function paint(){
+  if(!stage)return
+  const t=poster?211.1:audio.currentTime
+  const i=scenes.findLastIndex(([at])=>t>=at)
+  if(i!==previous){
+    $('title').textContent=scenes[i][1]
+    $('number').textContent=String(i+1).padStart(2,'0')
+    for(const id of ['strip','scenes']) Array.from($(id).children).forEach((e,k)=>e.setAttribute('aria-current',i===k))
+    previous=i
+  }
+  $('mode').textContent=poster?'Афиша':(i+1)+' / '+scenes.length
+  $('time').textContent=stamp(audio.currentTime)
+  $('seek').value=audio.currentTime
+  const offset=Math.min(frames.length-stride,Math.floor(t*fps)*stride)
+  for(let j=0;j<stride;j++)rgb[j]=frames[offset+j]*257
+  const {floorBottom}=stage.draw(rgb)
+  const line=poster?words[0]:words.find(([a,b])=>a<=t&&t<b)
+  $('word').hidden=!$('narrate').checked
+  const text=line?.[2]||''
+  if($('word').textContent!==text)$('word').textContent=text
+  $('word').style.top=floorBottom+'px'
+  $('word').style.opacity=(!line||audio.paused||line[0]===254)?1:Math.min(1,(t-line[0])/.35,(line[1]-t)/.4)
+}
+function tick(){
+  cancelAnimationFrame(animation)
+  paint()
+  if(!audio.paused)animation=requestAnimationFrame(tick)
+}
+function jump(t){
+  if(dialog.open)dialog.close()
+  poster=false
+  audio.currentTime=t
+  paint()
+}
+function toggle(){
+  if($('play').disabled)return
+  poster=false
+  if(audio.paused)audio.play().catch(e=>{
+    if(e.name!=='AbortError')$('status').textContent='Откройте ссылку в Safari или Chrome и нажмите «Смотреть».'
+  })
+  else audio.pause()
+}
+function wake(){
+  $('stage').classList.add('awake')
+  clearTimeout(timer)
+  timer=setTimeout(()=>$('stage').classList.remove('awake'),2100)
+}
+function focusStage(){
+  const solo=document.body.classList.toggle('solo')
+  $('focus').textContent=solo?'К плееру':'Только сцена'
+  $('focus').setAttribute('aria-pressed',solo)
+  $('focus').blur()
+  if(solo)window.scrollTo(0,0)
+  wake()
+  paint()
+}
+function controls(){
+  for(const [i,[t,title,color]] of scenes.entries()){
+    const key=document.createElement('button')
+    key.title=stamp(t)+' · '+title
+    key.setAttribute('aria-label',key.title)
+    key.style.height=(22+78*t/duration)+'%'
+    key.style.setProperty('--swatch',palette[color])
+    key.onclick=()=>jump(t)
+    $('strip').append(key)
+    const b=document.createElement('button'), label=document.createElement('span')
+    label.textContent=stamp(t)
+    b.append(label,title)
+    b.onclick=()=>jump(t)
+    $('scenes').append(b)
+  }
+  $('play').onclick=toggle
+  $('stop').onclick=()=>{audio.pause();jump(0)}
+  $('list').onclick=()=>dialog.showModal()
+  $('seek').oninput=e=>jump(e.target.valueAsNumber)
+  $('narrate').onchange=()=>{
+    document.body.classList.toggle('with-words',$('narrate').checked)
+    paint()
+  }
+  $('narrate').checked=true
+  $('narrate').onchange()
+  $('stage').onpointermove=wake
+  $('focus').onclick=focusStage
+  document.querySelector('canvas').onclick=()=>{wake();toggle()}
+  window.onkeydown=e=>{
+    if(dialog.open||e.altKey||e.metaKey||e.ctrlKey||e.repeat)return
+    if(e.key==='Escape'&&document.body.classList.contains('solo'))focusStage()
+    if(e.code==='KeyF')focusStage()
+    if(e.code==='Space'&&!e.target.matches('input[type=checkbox]')){e.preventDefault();toggle()}
+  }
+  window.onresize=paint
+  window.onpagehide=()=>audio.pause()
+  audio.onplaying=()=>{$('play').textContent='Пауза';tick()}
+  audio.onpause=()=>{$('play').textContent='Смотреть';paint()}
+  audio.onended=()=>jump(0)
+  audio.onseeked=paint
+}
+
+async function openShow(){
+  const status=$('status')
+  const fragment=location.hash.slice(1)
+  if(!/^[A-Za-z0-9_-]{43}$/.test(fragment))return
+  if(!globalThis.crypto?.subtle||!globalThis.DecompressionStream){
+    status.textContent='Откройте полную ссылку в современной версии Safari или Chrome по HTTPS.'
+    return
+  }
+  status.textContent='Готовим сцену. Загружаем запись и свет…'
+  const raw=Uint8Array.from(atob(fragment.replace(/-/g,'+').replace(/_/g,'/')+'='),c=>c.charCodeAt(0))
+  const k=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt'])
+  async function unseal(name){
+    const res=await fetch('./'+name,{credentials:'omit',redirect:'error'})
+    if(!res.ok)throw Error('Load')
+    const data=new Uint8Array(await res.arrayBuffer())
+    return crypto.subtle.decrypt({name:'AES-GCM',iv:data.subarray(0,12),
+      additionalData:new TextEncoder().encode(name)},k,data.subarray(12))
+  }
+  const [lights,music]=await Promise.all([unseal('stage.bin'),unseal('music.bin')])
+  const stream=new Blob([lights]).stream().pipeThrough(new DecompressionStream('gzip'))
+  const buf=await new Response(stream).arrayBuffer()
+  if(buf.byteLength!==4*dots+stride*Math.round(duration*fps))throw Error('Size')
+  const screen=new DataView(buf)
+  const positions=Array.from({length:dots},(_,i)=>{
+    const x=screen.getInt16(i*4,true)/1000, h=screen.getInt16(i*4+2,true)/1000
+    return [x,-h*Math.sin(.15),.5+h*Math.cos(.15)]
+  })
+  frames=new Uint8Array(buf,4*dots)
+  for(let i=stride;i<frames.length;i++)frames[i]+=frames[i-stride]
+  stage=createStage(document.querySelector('canvas'),positions)
+  audio.onloadedmetadata=()=>{
+    if(Math.abs(audio.duration-duration)>.05){status.textContent='Не совпадает длительность записи.';return}
+    controls()
+    document.querySelectorAll('button,input').forEach(e=>e.disabled=false)
+    status.textContent='Коснитесь огней для паузы · F — только сцена'
+  }
+  audio.onerror=()=>{status.textContent='Браузер не смог открыть запись. Попробуйте Safari или Chrome.'}
+  audio.src=URL.createObjectURL(new Blob([music],{type:'audio/mp4'}))
+  audio.load()
+}
+document.querySelectorAll('button,input').forEach(e=>e.disabled=true)
+// Pasting the complete invitation into an already open tab changes only its fragment.
+window.onhashchange=()=>location.reload()
+openShow().catch(e=>{
+  $('status').textContent=e.name==='OperationError'
+    ? 'Не удалось открыть спектакль. Проверьте ключ после # в ссылке.'
+    : 'Не удалось загрузить спектакль. Проверьте подключение и обновите страницу.'
+})
+</script>
+</body>
+</html>
